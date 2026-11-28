@@ -43,6 +43,19 @@
 (setq ring-bell-function '(lambda ()))			;;ビープ音も無効
 (when (boundp 'show-trailing-whitespace) (setq-default show-trailing-whitespace t))	;;行末のスペースを強調表示
 
+;; 色設定
+
+;; ~/.Xresources の基本配色を再現
+(add-to-list 'default-frame-alist '(background-color . "#0d1926"))
+(add-to-list 'default-frame-alist '(foreground-color . "#d9e6f2"))
+(add-to-list 'default-frame-alist '(cursor-color     . "#238c0e"))
+(add-to-list 'default-frame-alist '(mouse-color      . "#f0f0f0"))
+
+;; ANSI 16色パレットの再現（*color0 〜 *color15）
+(setq ansi-color-names-vector
+      ["#00070d" "#a83a71" "#71a83a" "#a8713a"
+       "#3a71a8" "#713aa8" "#3aa871" "#a6a6a6"])
+
 ;; 対応する括弧を強調表示
 (show-paren-mode t)
 (setq show-paren-style 'mixed)
