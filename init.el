@@ -152,6 +152,10 @@
 ;; org-modeの設定
 (setq org-todo-keywords
 	  '((sequence "TODO(t)" "STARTED(s)" "WAITING(w)" "|" "DONE(d)" "CANCELLED(c)")))
+(with-eval-after-load 'org
+  (add-to-list 'org-file-apps
+	       '("\\.html?\\'" . (lambda (file _link)
+				   (browse-url-of-file file)))))
 
 ;; python-modeの設定
 (add-hook 'python-mode-hook
